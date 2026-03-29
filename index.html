@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynParagon | Where Code Meets Creativity</title>
+    <meta name="description" content="SynParagon - Empowering businesses by harmonizing cutting-edge software development with compelling creative design. We specialize in software development, digital product design, branding, and graphic design.">
+    <meta name="keywords" content="SynParagon, web development, software development, branding, graphic design, digital product design, UI/UX design, Nigeria">
+    <meta name="author" content="SynParagon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'syn-black': '#0a0a0a',
+                        'syn-orange': '#ff6b35',
+                        'syn-red': '#dc2626',
+                        'syn-dark': '#1a1a1a',
+                        'syn-gray': '#2a2a2a'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-syn-black text-white font-poppins overflow-x-hidden">
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-syn-black z-[9999] flex items-center justify-center">
+        <div class="loader">
+            <span class="text-4xl font-bold bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent animate-pulse">SynParagon</span>
+        </div>
+    </div>
+
+    <!-- Cursor -->
+    <div id="cursor" class="custom-cursor"></div>
+    <div id="cursor-follower" class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="logo text-2xl font-bold">
+                    
+                    <span class="text-white">Syn</span><span class="text-syn-orange">Paragon</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-syn-orange transition-all duration-300">Home</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-syn-orange transition-all duration-300">About</a>
+                    <a href="#services" class="nav-link text-gray-300 hover:text-syn-orange transition-all duration-300">Services</a>
+                    <a href="#portfolio" class="nav-link text-gray-300 hover:text-syn-orange transition-all duration-300">Portfolio</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-syn-orange transition-all duration-300">Contact</a>
+                </div>
+                <button id="menu-btn" class="md:hidden text-2xl text-syn-orange p-2">
+                    <i id="menu-icon" class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Simple Mobile Menu -->
+    <div id="mobile-menu" hidden style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0a0a; z-index: 9999; padding-top: 20px;">
+        <!-- Close Button -->
+        <div style="display: flex; justify-content: flex-end; padding: 0 20px 20px 20px;">
+            <button id="close-menu-btn" style="width: 50px; height: 50px; background: transparent; border: 2px solid #ff6b35; border-radius: 50%; color: #ff6b35; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px;">
+            <a href="#home" class="mobile-link" style="color: white; font-size: 24px; text-decoration: none; padding: 15px 30px; border-bottom: 1px solid #2a2a2a; width: 80%; text-align: center;">Home</a>
+            <a href="#about" class="mobile-link" style="color: white; font-size: 24px; text-decoration: none; padding: 15px 30px; border-bottom: 1px solid #2a2a2a; width: 80%; text-align: center;">About</a>
+            <a href="#services" class="mobile-link" style="color: white; font-size: 24px; text-decoration: none; padding: 15px 30px; border-bottom: 1px solid #2a2a2a; width: 80%; text-align: center;">Services</a>
+            <a href="#portfolio" class="mobile-link" style="color: white; font-size: 24px; text-decoration: none; padding: 15px 30px; border-bottom: 1px solid #2a2a2a; width: 80%; text-align: center;">Portfolio</a>
+            <a href="#contact" class="mobile-link" style="color: white; font-size: 24px; text-decoration: none; padding: 15px 30px; width: 80%; text-align: center;">Contact</a>
+
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <a href="#" id="mobile-facebook" style="width: 50px; height: 50px; background: #ff6b35; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" id="mobile-instagram" style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff6b35, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" id="mobile-whatsapp" style="width: 50px; height: 50px; background: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+
+            <p style="color: #ff6b35; font-size: 14px; margin-top: 20px; text-transform: uppercase; letter-spacing: 2px;">Where Code Meets Creativity</p>
+        </div>
+    </div>
+
+    <!-- Inline Mobile Menu Script -->
+    <script>
+    (function() {
+        var btn = document.getElementById('menu-btn');
+        var closeBtn = document.getElementById('close-menu-btn');
+        var menu = document.getElementById('mobile-menu');
+        var icon = document.getElementById('menu-icon');
+        var links = document.querySelectorAll('.mobile-link');
+
+        function closeMenu() {
+            menu.hidden = true;
+            if (icon) icon.className = 'fas fa-bars';
+            document.body.style.overflow = '';
+        }
+
+        function openMenu() {
+            menu.hidden = false;
+            if (icon) icon.className = 'fas fa-times';
+            document.body.style.overflow = 'hidden';
+        }
+
+        if (btn && menu) {
+            // Open menu button
+            btn.addEventListener('click', function() {
+                if (menu.hidden) {
+                    openMenu();
+                } else {
+                    closeMenu();
+                }
+            });
+
+            // Close button inside menu
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeMenu);
+            }
+
+            // Close on link click
+            for (var i = 0; i < links.length; i++) {
+                links[i].addEventListener('click', closeMenu);
+            }
+        }
+    })();
+    </script>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0">
+            <div class="particles"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-center md:text-left">
+                    <div class="overflow-hidden">
+                        <p class="text-syn-orange font-medium uppercase tracking-wider mb-4 animate-fade-in-up">Where Code Meets Creativity</p>
+                        <h1 class="hero-title text-5xl md:text-7xl font-bold leading-tight">
+                            <span class="block animate-slide-up">Synthesis of</span>
+                            <span class="block animate-slide-up-delay-1 bg-gradient-to-r from-syn-orange via-syn-red to-syn-orange bg-clip-text text-transparent">Vision &</span>
+                            <span class="block animate-slide-up-delay-2">Design</span>
+                        </h1>
+                    </div>
+                    <p class="mt-6 text-lg text-gray-400 animate-fade-in-up max-w-lg">
+                        <span class="text-syn-orange font-semibold">SynParagon</span> bridges the gap between robust technical functionality and captivating user experiences. We empower businesses by harmonizing cutting-edge software development with compelling creative design.
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-in-up-delay">
+                        <a href="#portfolio" class="btn-primary px-8 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-full font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all duration-300 transform hover:scale-105 text-center">
+                            View Our Work
+                        </a>
+                        <a href="#contact" class="btn-secondary px-8 py-4 border-2 border-syn-orange text-syn-orange rounded-full font-semibold hover:bg-syn-orange hover:text-white transition-all duration-300 text-center">
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+                <div class="relative hero-image-container">
+                    <div class="hero-shape absolute -inset-4 bg-gradient-to-r from-syn-orange/20 to-syn-red/20 rounded-3xl blur-3xl animate-pulse-slow"></div>
+                    <div class="relative bg-syn-gray rounded-3xl p-8 border border-syn-gray/50 floating">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-orange/20 hover:border-syn-orange/50 transition-all duration-300">
+                                <i class="fas fa-code text-3xl text-syn-orange mb-3"></i>
+                                <h3 class="text-2xl font-bold count" data-target="150">0</h3>
+                                <p class="text-gray-400 text-sm">Projects Done</p>
+                            </div>
+                            <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-red/20 hover:border-syn-red/50 transition-all duration-300">
+                                <i class="fas fa-users text-3xl text-syn-red mb-3"></i>
+                                <h3 class="text-2xl font-bold count" data-target="80">0</h3>
+                                <p class="text-gray-400 text-sm">Happy Clients</p>
+                            </div>
+                            <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-orange/20 hover:border-syn-orange/50 transition-all duration-300">
+                                <i class="fas fa-trophy text-3xl text-syn-orange mb-3"></i>
+                                <h3 class="text-2xl font-bold count" data-target="25">0</h3>
+                                <p class="text-gray-400 text-sm">Awards Won</p>
+                            </div>
+                            <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-red/20 hover:border-syn-red/50 transition-all duration-300">
+                                <i class="fas fa-clock text-3xl text-syn-red mb-3"></i>
+                                <h3 class="text-2xl font-bold count" data-target="5">0</h3>
+                                <p class="text-gray-400 text-sm">Years Experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-syn-orange text-2xl">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-syn-orange font-medium uppercase tracking-wider animate-on-scroll">About Us</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 animate-on-scroll">Meet <span class="bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent">SynParagon</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="relative animate-on-scroll">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-syn-orange/20 to-syn-red/20 rounded-3xl blur-2xl"></div>
+                    <div class="relative">
+                        <!-- Profile Photo - Replace src with your photo -->
+                        <div class="profile-image-container bg-syn-gray rounded-3xl overflow-hidden border-2 border-syn-orange/30">
+                            <!-- INSTRUCTIONS: Replace the image below with your own photo -->
+                            <!-- Option 1: Use a URL - <img src="https://your-image-url.jpg" ...> -->
+                            <!-- Option 2: Use a local file - <img src="uploads/my-photo.jpg" ...> -->
+                            <img
+                                id="profile-photo"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%231a1a1a' width='400' height='400'/%3E%3Ccircle cx='200' cy='140' r='70' fill='%23ff6b35'/%3E%3Cellipse cx='200' cy='320' rx='100' ry='80' fill='%23ff6b35'/%3E%3Ctext x='200' y='380' text-anchor='middle' fill='%23fff' font-size='12'%3EAdd Your Photo%3C/text%3E%3C/svg%3E"
+                                alt="SynParagon Founder"
+                                class="w-full h-96 object-cover hover:scale-105 transition-transform duration-500"
+                            >
+                        </div>
+                        <!-- Social Media Links Badge -->
+                        <div class="absolute -bottom-4 -right-4 flex gap-2">
+                            <a href="#" id="hero-facebook" class="w-12 h-12 bg-syn-orange rounded-xl flex items-center justify-center shadow-xl hover:bg-blue-600 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-facebook-f text-xl text-white"></i>
+                            </a>
+                            <a href="#" id="hero-instagram" class="w-12 h-12 bg-gradient-to-br from-syn-orange to-syn-red rounded-xl flex items-center justify-center shadow-xl hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-instagram text-xl text-white"></i>
+                            </a>
+                            <a href="#" id="hero-whatsapp" class="w-12 h-12 bg-syn-red rounded-xl flex items-center justify-center shadow-xl hover:bg-green-500 transition-all duration-300 hover:scale-110">
+                                <i class="fab fa-whatsapp text-xl text-white"></i>
+                            </a>
+                        </div>
+                        <!-- Verified Badge -->
+                        <div class="absolute -top-2 -left-2 bg-gradient-to-r from-syn-orange to-syn-red rounded-full p-3 shadow-xl">
+                            <i class="fas fa-check text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <!-- Name Tag -->
+                    <div class="mt-8 text-center">
+                        <h3 class="text-2xl font-bold">Your Name Here</h3>
+                        <p class="text-syn-orange"> Software Developer & Creative Designer </p>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <h3 class="text-3xl font-bold mb-6">Where Code Meets Creativity</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        <span class="text-syn-orange font-semibold">SynParagon</span> is a dynamic and innovative company dedicated to delivering holistic digital solutions. We specialize in empowering businesses by harmonizing cutting-edge software development with compelling creative design.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Our mission is to bridge the gap between robust technical functionality and captivating user experiences, ensuring our clients not only perform optimally but also stand out distinctively in their respective markets.
+                    </p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Software Development</span>
+                                <span class="text-syn-orange">95%</span>
+                            </div>
+                            <div class="h-2 bg-syn-gray rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-syn-orange to-syn-red rounded-full skill-progress" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Digital Product Design</span>
+                                <span class="text-syn-orange">92%</span>
+                            </div>
+                            <div class="h-2 bg-syn-gray rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-syn-orange to-syn-red rounded-full skill-progress" data-width="92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Branding & Graphic Design</span>
+                                <span class="text-syn-orange">90%</span>
+                            </div>
+                            <div class="h-2 bg-syn-gray rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-syn-orange to-syn-red rounded-full skill-progress" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="inline-flex items-center gap-2 text-syn-orange font-semibold hover:gap-4 transition-all duration-300">
+                        Let's Work Together <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-syn-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-syn-orange/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-syn-red/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-syn-orange font-medium uppercase tracking-wider animate-on-scroll">Our Services</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 animate-on-scroll">What We <span class="bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent">Offer</span></h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto animate-on-scroll">Holistic digital solutions where code meets creativity</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Software Development -->
+                <div class="service-card group bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-orange/50 transition-all duration-500 animate-on-scroll">
+                    <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-code text-3xl text-syn-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-syn-orange transition-colors">Software Development</h3>
+                    <p class="text-gray-400 mb-6 text-sm">We specialize in the synthesis of strategic vision and stunning design to create web applications that stand as a paragon of excellence. Your brand deserves more than a presence; it deserves a competitive advantage.</p>
+                    <ul class="space-y-2 text-gray-400 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-orange text-xs"></i> Custom Web Apps</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-orange text-xs"></i> E-commerce Solutions</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-orange text-xs"></i> API Development</li>
+                    </ul>
+                    <a href="#portfolio" class="inline-flex items-center gap-2 text-syn-orange font-semibold text-sm group-hover:gap-4 transition-all duration-300">
+                        View Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Digital Product Design -->
+                <div class="service-card group bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-red/50 transition-all duration-500 animate-on-scroll delay-100">
+                    <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-mobile-alt text-3xl text-syn-red"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-syn-red transition-colors">Digital Product Design</h3>
+                    <p class="text-gray-400 mb-6 text-sm">We turn your vision into a digital product that people love to use. We design every part to be simple and intuitive, creating a complete and flawless experience that keeps your customers engaged.</p>
+                    <ul class="space-y-2 text-gray-400 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-red text-xs"></i> UI/UX Design</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-red text-xs"></i> Prototyping</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-red text-xs"></i> User Research</li>
+                    </ul>
+                    <a href="#portfolio" class="inline-flex items-center gap-2 text-syn-red font-semibold text-sm group-hover:gap-4 transition-all duration-300">
+                        View Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Branding -->
+                <div class="service-card group bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-orange/50 transition-all duration-500 animate-on-scroll delay-200">
+                    <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-gem text-3xl text-syn-orange"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-syn-orange transition-colors">Branding</h3>
+                    <p class="text-gray-400 mb-6 text-sm">Brand with us and don't just find your voice—forge your identity. We transform your core values and market insights into a cohesive and powerful brand that is a paragon of authenticity and appeal.</p>
+                    <ul class="space-y-2 text-gray-400 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-orange text-xs"></i> Logo Design</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-orange text-xs"></i> Brand Strategy</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-orange text-xs"></i> Visual Identity</li>
+                    </ul>
+                    <a href="#portfolio" class="inline-flex items-center gap-2 text-syn-orange font-semibold text-sm group-hover:gap-4 transition-all duration-300">
+                        View Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="service-card group bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-red/50 transition-all duration-500 animate-on-scroll delay-300">
+                    <div class="icon-wrapper w-16 h-16 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-palette text-3xl text-syn-red"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-syn-red transition-colors">Graphic Design</h3>
+                    <p class="text-gray-400 mb-6 text-sm">Our graphic design services are about more than just aesthetics; they're a strategic investment. We ensure every visual asset is perfectly aligned with your business goals, making your brand truly understood.</p>
+                    <ul class="space-y-2 text-gray-400 text-sm mb-6">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-red text-xs"></i> Print Design</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-red text-xs"></i> Social Media Graphics</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-syn-red text-xs"></i> Marketing Materials</li>
+                    </ul>
+                    <a href="#portfolio" class="inline-flex items-center gap-2 text-syn-red font-semibold text-sm group-hover:gap-4 transition-all duration-300">
+                        View Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-syn-orange font-medium uppercase tracking-wider animate-on-scroll">Our Portfolio</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 animate-on-scroll">Featured <span class="bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent">Work</span></h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto animate-on-scroll">Explore our latest projects across software development, digital product design, branding, and graphic design</p>
+            </div>
+
+            <!-- Portfolio Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12 animate-on-scroll">
+                <button class="filter-btn active px-6 py-2 rounded-full border border-syn-orange text-syn-orange hover:bg-syn-orange hover:text-white transition-all duration-300" data-filter="all">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-syn-gray text-gray-400 hover:border-syn-orange hover:text-syn-orange transition-all duration-300" data-filter="web">Software Dev</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-syn-gray text-gray-400 hover:border-syn-orange hover:text-syn-orange transition-all duration-300" data-filter="branding">Branding</button>
+                <button class="filter-btn px-6 py-2 rounded-full border border-syn-gray text-gray-400 hover:border-syn-orange hover:text-syn-orange transition-all duration-300" data-filter="graphic">Graphic Design</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Portfolio items will be loaded dynamically -->
+
+                <!-- Sample Portfolio Item 1 - Web -->
+                <div class="portfolio-item animate-on-scroll" data-category="web">
+                    <div class="group relative bg-syn-gray rounded-2xl overflow-hidden">
+                        <svg class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 256" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="webGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:0.6" />
+                                    <stop offset="100%" style="stop-color:#dc2626;stop-opacity:0.6" />
+                                </linearGradient>
+                            </defs>
+                            <rect fill="#1a1a1a" width="400" height="256"/>
+                            <rect x="30" y="30" width="340" height="20" rx="4" fill="#2a2a2a"/>
+                            <circle cx="50" cy="40" r="6" fill="#dc2626"/>
+                            <circle cx="70" cy="40" r="6" fill="#ff6b35"/>
+                            <circle cx="90" cy="40" r="6" fill="#22c55e"/>
+                            <rect x="30" y="70" width="150" height="150" rx="8" fill="url(#webGrad)"/>
+                            <rect x="200" y="70" width="170" height="40" rx="4" fill="#2a2a2a"/>
+                            <rect x="200" y="120" width="140" height="20" rx="4" fill="#2a2a2a"/>
+                            <rect x="200" y="150" width="100" height="20" rx="4" fill="#2a2a2a"/>
+                            <rect x="200" y="190" width="80" height="30" rx="15" fill="url(#webGrad)"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-gradient-to-t from-syn-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-syn-orange text-sm font-medium">Web Development</span>
+                                <h4 class="text-xl font-bold mt-2">E-Commerce Platform</h4>
+                                <p class="text-gray-400 text-sm mt-1">Modern online shopping experience</p>
+                            </div>
+                        </div>
+                        <a href="#" class="absolute top-4 right-4 w-10 h-10 bg-syn-orange rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample Portfolio Item 2 - Branding -->
+                <div class="portfolio-item animate-on-scroll" data-category="branding">
+                    <div class="group relative bg-syn-gray rounded-2xl overflow-hidden">
+                        <svg class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 256" xmlns="http://www.w3.org/2000/svg">
+                            <rect fill="#1a1a1a" width="400" height="256"/>
+                            <circle cx="200" cy="128" r="80" fill="none" stroke="#ff6b35" stroke-width="4"/>
+                            <circle cx="200" cy="128" r="60" fill="none" stroke="#dc2626" stroke-width="4"/>
+                            <polygon points="200,68 215,113 260,113 223,143 238,188 200,158 162,188 177,143 140,113 185,113" fill="#ff6b35"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-gradient-to-t from-syn-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-syn-red text-sm font-medium">Branding</span>
+                                <h4 class="text-xl font-bold mt-2">StarBrand Identity</h4>
+                                <p class="text-gray-400 text-sm mt-1">Complete brand identity design</p>
+                            </div>
+                        </div>
+                        <a href="#" class="absolute top-4 right-4 w-10 h-10 bg-syn-red rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample Portfolio Item 3 - Graphic -->
+                <div class="portfolio-item animate-on-scroll" data-category="graphic">
+                    <div class="group relative bg-syn-gray rounded-2xl overflow-hidden">
+                        <svg class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 256" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="graphicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff6b35" />
+                                    <stop offset="50%" style="stop-color:#dc2626" />
+                                    <stop offset="100%" style="stop-color:#ff6b35" />
+                                </linearGradient>
+                            </defs>
+                            <rect fill="#1a1a1a" width="400" height="256"/>
+                            <rect x="50" y="40" width="300" height="176" rx="8" fill="#2a2a2a"/>
+                            <rect x="70" y="60" width="120" height="80" rx="4" fill="url(#graphicGrad)"/>
+                            <rect x="210" y="60" width="120" height="35" rx="4" fill="#3a3a3a"/>
+                            <rect x="210" y="105" width="80" height="20" rx="4" fill="#3a3a3a"/>
+                            <rect x="70" y="160" width="260" height="40" rx="4" fill="#3a3a3a"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-gradient-to-t from-syn-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-syn-orange text-sm font-medium">Graphic Design</span>
+                                <h4 class="text-xl font-bold mt-2">Marketing Campaign</h4>
+                                <p class="text-gray-400 text-sm mt-1">Social media & print designs</p>
+                            </div>
+                        </div>
+                        <a href="#" class="absolute top-4 right-4 w-10 h-10 bg-syn-orange rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample Portfolio Item 4 - Web -->
+                <div class="portfolio-item animate-on-scroll" data-category="web">
+                    <div class="group relative bg-syn-gray rounded-2xl overflow-hidden">
+                        <svg class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 256" xmlns="http://www.w3.org/2000/svg">
+                            <rect fill="#1a1a1a" width="400" height="256"/>
+                            <rect x="20" y="20" width="360" height="216" rx="8" fill="#2a2a2a"/>
+                            <rect x="20" y="20" width="360" height="40" fill="#3a3a3a"/>
+                            <circle cx="45" cy="40" r="8" fill="#dc2626"/>
+                            <circle cx="70" cy="40" r="8" fill="#ff6b35"/>
+                            <circle cx="95" cy="40" r="8" fill="#22c55e"/>
+                            <rect x="40" y="80" width="100" height="140" rx="4" fill="#ff6b35" opacity="0.3"/>
+                            <rect x="160" y="80" width="200" height="60" rx="4" fill="#3a3a3a"/>
+                            <rect x="160" y="160" width="200" height="60" rx="4" fill="#3a3a3a"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-gradient-to-t from-syn-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-syn-orange text-sm font-medium">Web Development</span>
+                                <h4 class="text-xl font-bold mt-2">Dashboard UI</h4>
+                                <p class="text-gray-400 text-sm mt-1">Analytics dashboard design</p>
+                            </div>
+                        </div>
+                        <a href="#" class="absolute top-4 right-4 w-10 h-10 bg-syn-orange rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample Portfolio Item 5 - Branding -->
+                <div class="portfolio-item animate-on-scroll" data-category="branding">
+                    <div class="group relative bg-syn-gray rounded-2xl overflow-hidden">
+                        <svg class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 256" xmlns="http://www.w3.org/2000/svg">
+                            <rect fill="#1a1a1a" width="400" height="256"/>
+                            <rect x="100" y="60" width="200" height="136" rx="8" fill="#2a2a2a"/>
+                            <text x="200" y="140" text-anchor="middle" font-size="48" font-weight="bold" fill="#ff6b35">SP</text>
+                            <rect x="130" y="160" width="140" height="4" fill="#dc2626"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-gradient-to-t from-syn-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-syn-red text-sm font-medium">Branding</span>
+                                <h4 class="text-xl font-bold mt-2">Logo Design</h4>
+                                <p class="text-gray-400 text-sm mt-1">Modern minimalist logo</p>
+                            </div>
+                        </div>
+                        <a href="#" class="absolute top-4 right-4 w-10 h-10 bg-syn-red rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sample Portfolio Item 6 - Graphic -->
+                <div class="portfolio-item animate-on-scroll" data-category="graphic">
+                    <div class="group relative bg-syn-gray rounded-2xl overflow-hidden">
+                        <svg class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500" viewBox="0 0 400 256" xmlns="http://www.w3.org/2000/svg">
+                            <rect fill="#1a1a1a" width="400" height="256"/>
+                            <rect x="40" y="30" width="150" height="196" rx="8" fill="#2a2a2a"/>
+                            <rect x="210" y="30" width="150" height="196" rx="8" fill="#2a2a2a"/>
+                            <rect x="55" y="45" width="120" height="80" rx="4" fill="#ff6b35" opacity="0.5"/>
+                            <rect x="225" y="45" width="120" height="80" rx="4" fill="#dc2626" opacity="0.5"/>
+                            <rect x="55" y="140" width="80" height="10" rx="2" fill="#3a3a3a"/>
+                            <rect x="55" y="160" width="100" height="8" rx="2" fill="#3a3a3a"/>
+                            <rect x="55" y="180" width="60" height="8" rx="2" fill="#3a3a3a"/>
+                            <rect x="225" y="140" width="80" height="10" rx="2" fill="#3a3a3a"/>
+                            <rect x="225" y="160" width="100" height="8" rx="2" fill="#3a3a3a"/>
+                            <rect x="225" y="180" width="60" height="8" rx="2" fill="#3a3a3a"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-gradient-to-t from-syn-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <div class="absolute bottom-0 left-0 right-0 p-6">
+                                <span class="text-syn-orange text-sm font-medium">Graphic Design</span>
+                                <h4 class="text-xl font-bold mt-2">Poster Design</h4>
+                                <p class="text-gray-400 text-sm mt-1">Event promotional posters</p>
+                            </div>
+                        </div>
+                        <a href="#" class="absolute top-4 right-4 w-10 h-10 bg-syn-orange rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <i class="fas fa-arrow-right text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 animate-on-scroll">
+                <a href="admin.html" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-full font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-upload"></i> Upload New Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+   <!--- <section id="testimonials" class="py-24 bg-syn-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-syn-orange to-syn-red rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-syn-orange font-medium uppercase tracking-wider animate-on-scroll">Testimonials</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 animate-on-scroll">What Our <span class="bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent">Clients Say</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-orange/50 transition-all duration-500 animate-on-scroll">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"SynParagon transformed our online presence completely. Their web development skills are exceptional, and the attention to detail was impressive."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-syn-orange to-syn-red rounded-full flex items-center justify-center text-white font-bold">JD</div>
+                        <div>
+                            <h4 class="font-semibold">John Doe</h4>
+                            <p class="text-gray-400 text-sm">CEO, TechStart</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-red/50 transition-all duration-500 animate-on-scroll delay-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-syn-red"></i>
+                        <i class="fas fa-star text-syn-red"></i>
+                        <i class="fas fa-star text-syn-red"></i>
+                        <i class="fas fa-star text-syn-red"></i>
+                        <i class="fas fa-star text-syn-red"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"The branding work they did for us was phenomenal. Our new brand identity has significantly improved our market presence."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-syn-red to-syn-orange rounded-full flex items-center justify-center text-white font-bold">SA</div>
+                        <div>
+                            <h4 class="font-semibold">Sarah Adams</h4>
+                            <p class="text-gray-400 text-sm">Founder, BrandHub</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card bg-syn-black/50 backdrop-blur-sm rounded-3xl p-8 border border-syn-gray hover:border-syn-orange/50 transition-all duration-500 animate-on-scroll delay-200">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                        <i class="fas fa-star text-syn-orange"></i>
+                    </div>
+                    <p class="text-gray-300 mb-6 italic">"Amazing graphic design team! They created stunning visuals for our marketing campaigns that exceeded all expectations."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-syn-orange to-syn-red rounded-full flex items-center justify-center text-white font-bold">MK</div>
+                        <div>
+                            <h4 class="font-semibold">Mike Keith</h4>
+                            <p class="text-gray-400 text-sm">Marketing Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+-->
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-syn-orange font-medium uppercase tracking-wider animate-on-scroll">Get In Touch</span>
+                <h2 class="text-4xl md:text-5xl font-bold mt-4 animate-on-scroll">Let's <span class="bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent">Work Together</span></h2>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto animate-on-scroll">Have a project in mind? We'd love to hear from you.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="animate-on-scroll">
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-2xl text-syn-orange"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Email Us</h4>
+                                <p class="text-gray-400">hello@synparagon.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-2xl text-syn-orange"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Call Us</h4>
+                                <p class="text-gray-400">+1 (234) 567-8900</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <!-- <div class="w-14 h-14 bg-gradient-to-br from-syn-orange/20 to-syn-red/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-2xl text-syn-orange"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Location</h4>
+                                <p class="text-gray-400">123 Creative Street, Design City</p>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <h4 class="font-semibold text-lg mb-4">Connect With Me</h4>
+                        <div class="flex gap-4">
+                            <a href="#" id="contact-facebook" target="_blank" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110" title="Facebook">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="#" id="contact-instagram" target="_blank" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110" title="Instagram">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" id="contact-whatsapp" target="_blank" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-green-500 transition-all duration-300 hover:scale-110" title="WhatsApp">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <input type="text" name="name" placeholder="Your Name" required class="w-full px-6 py-4 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all duration-300">
+                            </div>
+                            <div>
+                                <input type="email" name="email" placeholder="Your Email" required class="w-full px-6 py-4 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all duration-300">
+                            </div>
+                        </div>
+                        <div>
+                            <select name="service" class="w-full px-6 py-4 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all duration-300">
+                                <option value="">Select a Service</option>
+                                <option value="web">Web Development</option>
+                                <option value="branding">Branding</option>
+                                <option value="graphic">Graphic Design</option>
+                            </select>
+                        </div>
+                        <div>
+                            <textarea name="message" rows="5" placeholder="Your Message" required class="w-full px-6 py-4 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all duration-300 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-8 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-xl font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all duration-300 transform hover:scale-[1.02]">
+                            Send Message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-syn-dark border-t border-syn-gray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="#" class="text-2xl font-bold">
+                        <span class="text-white">Syn</span><span class="text-syn-orange">Paragon</span>
+                    </a>
+                    <p class="text-syn-orange text-sm font-medium mt-2">Where Code Meets Creativity</p>
+                    <p class="text-gray-400 mt-4">Empowering businesses by harmonizing cutting-edge software development with compelling creative design.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-syn-orange transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-syn-orange transition-colors">About</a></li>
+                        <li><a href="#services" class="hover:text-syn-orange transition-colors">Services</a></li>
+                        <li><a href="#portfolio" class="hover:text-syn-orange transition-colors">Portfolio</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-syn-orange transition-colors">Software Development</a></li>
+                        <li><a href="#services" class="hover:text-syn-orange transition-colors">Digital Product Design</a></li>
+                        <li><a href="#services" class="hover:text-syn-orange transition-colors">Graphic Design</a></li>
+                        <li><a href="#services" class="hover:text-syn-orange transition-colors">UI/UX Design</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe for updates and insights.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 bg-syn-gray border border-syn-gray rounded-l-xl focus:border-syn-orange focus:outline-none">
+                        <button type="submit" class="px-6 py-3 bg-syn-orange rounded-r-xl hover:bg-syn-red transition-colors">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-syn-gray pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">&copy; 2026 SynParagon. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                 </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Portfolio Gallery Modal -->
+    <div id="gallery-modal" class="fixed inset-0 bg-black/95 z-[9999] hidden flex-col">
+        <!-- Gallery Header -->
+        <div class="flex items-center justify-between p-4 md:p-6 border-b border-syn-gray/30">
+            <div>
+                <h3 id="gallery-title" class="text-xl md:text-2xl font-bold text-white">Project Title</h3>
+                <p id="gallery-category" class="text-syn-orange text-sm mt-1">Category</p>
+            </div>
+            <button id="close-gallery" class="w-12 h-12 bg-syn-gray/50 hover:bg-syn-red rounded-full flex items-center justify-center transition-all duration-300">
+                <i class="fas fa-times text-white text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Main Image Display -->
+        <div class="flex-1 flex items-center justify-center relative px-4 py-6">
+            <!-- Previous Button -->
+            <button id="gallery-prev" class="absolute left-2 md:left-6 w-12 h-12 bg-syn-gray/50 hover:bg-syn-orange rounded-full flex items-center justify-center transition-all duration-300 z-10">
+                <i class="fas fa-chevron-left text-white text-xl"></i>
+            </button>
+
+            <!-- Main Image Container -->
+            <div class="max-w-5xl max-h-[70vh] overflow-hidden rounded-xl">
+                <img id="gallery-main-image" src="" alt="" class="max-w-full max-h-[70vh] object-contain">
+            </div>
+
+            <!-- Next Button -->
+            <button id="gallery-next" class="absolute right-2 md:right-6 w-12 h-12 bg-syn-gray/50 hover:bg-syn-orange rounded-full flex items-center justify-center transition-all duration-300 z-10">
+                <i class="fas fa-chevron-right text-white text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Image Counter -->
+        <div class="text-center pb-2">
+            <span id="gallery-counter" class="text-gray-400 text-sm">1 / 5</span>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div class="border-t border-syn-gray/30 p-4">
+            <div id="gallery-thumbnails" class="flex gap-2 overflow-x-auto pb-2 justify-center">
+                <!-- Thumbnails will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Project Info (collapsible) -->
+        <div class="border-t border-syn-gray/30 p-4 bg-syn-dark/50">
+            <p id="gallery-description" class="text-gray-400 text-sm text-center max-w-2xl mx-auto"></p>
+            <div class="flex justify-center mt-4 gap-4">
+                <a id="gallery-link" href="#" target="_blank" class="px-6 py-2 bg-gradient-to-r from-syn-orange to-syn-red text-white rounded-full text-sm font-medium hover:shadow-lg hover:shadow-syn-orange/30 transition-all duration-300">
+                    <i class="fas fa-external-link-alt mr-2"></i>View Project
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

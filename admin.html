@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | SynParagon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'syn-black': '#0a0a0a',
+                        'syn-orange': '#ff6b35',
+                        'syn-red': '#dc2626',
+                        'syn-dark': '#1a1a1a',
+                        'syn-gray': '#2a2a2a'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-syn-black text-white font-poppins min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-syn-dark/95 backdrop-blur-lg border-b border-syn-gray">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="text-2xl font-bold">
+                    <span class="text-white">Syn</span><span class="text-syn-orange">Paragon</span>
+                    <span class="text-sm text-gray-400 ml-2">Admin</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-syn-orange transition-colors">
+                        <i class="fas fa-eye"></i>
+                        <span class="hidden sm:inline">View Site</span>
+                    </a>
+                    <div class="w-10 h-10 bg-gradient-to-br from-syn-orange to-syn-red rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Header -->
+        <div class="mb-12">
+            <h1 class="text-4xl font-bold mb-2">Portfolio <span class="text-syn-orange">Manager</span></h1>
+            <p class="text-gray-400">Upload and manage your portfolio work</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex flex-wrap gap-4 mb-8 border-b border-syn-gray pb-4">
+            <button class="tab-btn active px-6 py-3 rounded-xl bg-syn-orange text-white font-semibold transition-all" data-tab="portfolio">
+                <i class="fas fa-images mr-2"></i>Portfolio
+            </button>
+            <button class="tab-btn px-6 py-3 rounded-xl bg-syn-gray text-gray-400 font-semibold hover:bg-syn-gray/70 transition-all" data-tab="profile">
+                <i class="fas fa-user mr-2"></i>Profile Settings
+            </button>
+            <button class="tab-btn px-6 py-3 rounded-xl bg-syn-gray text-gray-400 font-semibold hover:bg-syn-gray/70 transition-all" data-tab="email">
+                <i class="fas fa-envelope mr-2"></i>Email Settings
+            </button>
+            <button class="tab-btn px-6 py-3 rounded-xl bg-syn-gray text-gray-400 font-semibold hover:bg-syn-gray/70 transition-all" data-tab="messages">
+                <i class="fas fa-inbox mr-2"></i>Messages
+            </button>
+        </div>
+
+        <!-- Email Settings Tab -->
+        <div id="email-tab" class="tab-content hidden">
+            <div class="max-w-2xl">
+                <div class="bg-syn-dark rounded-3xl p-8 border border-syn-gray">
+                    <h2 class="text-2xl font-bold mb-2">
+                        <i class="fas fa-envelope text-syn-orange mr-2"></i>
+                        Email Configuration
+                    </h2>
+                    <p class="text-gray-400 mb-6">Configure your email settings to receive contact form messages directly to your inbox.</p>
+
+                    <div id="email-status" class="mb-6 p-4 rounded-xl bg-syn-gray/50 border border-syn-gray">
+                        <div class="flex items-center gap-3">
+                            <i id="email-status-icon" class="fas fa-circle text-yellow-500"></i>
+                            <span id="email-status-text" class="text-gray-400">Checking configuration...</span>
+                        </div>
+                    </div>
+
+                    <form id="email-settings-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email Service</label>
+                            <select name="smtpService" id="smtp-service" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                                <option value="gmail">Gmail</option>
+                                <option value="outlook">Outlook/Hotmail</option>
+                                <option value="yahoo">Yahoo</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Your Email Address</label>
+                            <input type="email" name="smtpUser" id="smtp-user" placeholder="your-email@gmail.com" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                            <p class="text-gray-500 text-xs mt-1">This email will be used to send messages</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">App Password</label>
+                            <input type="password" name="smtpPass" id="smtp-pass" placeholder="Enter app password" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                            <p class="text-gray-500 text-xs mt-1">For Gmail: Use an <a href="https://support.google.com/accounts/answer/185833" target="_blank" class="text-syn-orange hover:underline">App Password</a>, not your regular password</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Receive Messages At</label>
+                            <input type="email" name="recipientEmail" id="recipient-email" placeholder="where-to-receive@email.com" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                            <p class="text-gray-500 text-xs mt-1">Contact form messages will be sent to this email</p>
+                        </div>
+
+                        <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-xl font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all">
+                            <i class="fas fa-save mr-2"></i>Save Email Settings
+                        </button>
+                    </form>
+
+                    <div class="mt-8 p-4 rounded-xl bg-blue-500/10 border border-blue-500/20">
+                        <h4 class="font-semibold text-blue-400 mb-2"><i class="fas fa-info-circle mr-2"></i>How to get Gmail App Password</h4>
+                        <ol class="text-gray-400 text-sm space-y-1 list-decimal list-inside">
+                            <li>Go to your Google Account settings</li>
+                            <li>Navigate to Security > 2-Step Verification (enable if not already)</li>
+                            <li>Search for "App passwords" in Google Account</li>
+                            <li>Create a new app password for "Mail"</li>
+                            <li>Use the generated 16-character password above</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Tab -->
+        <div id="messages-tab" class="tab-content hidden">
+            <div class="bg-syn-dark rounded-3xl p-8 border border-syn-gray">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold">
+                        <i class="fas fa-inbox text-syn-orange mr-2"></i>
+                        Received Messages
+                    </h2>
+                    <button id="refresh-messages" class="px-4 py-2 bg-syn-gray rounded-lg hover:bg-syn-gray/70 transition-all">
+                        <i class="fas fa-sync-alt mr-2"></i>Refresh
+                    </button>
+                </div>
+                <p class="text-gray-400 mb-6">Messages received when email is not configured are saved here.</p>
+
+                <div id="messages-list" class="space-y-4">
+                    <p class="text-gray-500 text-center py-8">Loading messages...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Settings Tab -->
+        <div id="profile-tab" class="tab-content hidden">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Profile Photo Upload -->
+                <div class="bg-syn-dark rounded-3xl p-8 border border-syn-gray">
+                    <h2 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-camera text-syn-orange mr-2"></i>
+                        Profile Photo
+                    </h2>
+                    <p class="text-gray-400 mb-6">Upload your photo to show clients who you are.</p>
+
+                    <form id="profile-photo-form" class="space-y-6">
+                        <div class="profile-upload-zone rounded-2xl p-8 text-center cursor-pointer border-2 border-dashed border-syn-orange transition-all hover:border-syn-red" id="profile-upload-zone">
+                            <input type="file" id="profile-file-input" name="photo" accept="image/*" class="hidden">
+                            <div id="profile-upload-placeholder">
+                                <div class="w-32 h-32 mx-auto mb-4 rounded-full bg-syn-gray flex items-center justify-center overflow-hidden">
+                                    <img id="current-profile-photo" src="" alt="" class="w-full h-full object-cover hidden">
+                                    <i id="profile-placeholder-icon" class="fas fa-user text-4xl text-gray-500"></i>
+                                </div>
+                                <p class="text-gray-400 mb-2">Click to upload your photo</p>
+                                <p class="text-gray-500 text-sm">JPG, PNG or WebP (Max 5MB)</p>
+                            </div>
+                        </div>
+
+                        <!-- Name & Title -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Your Name</label>
+                            <input type="text" name="ownerName" id="owner-name" placeholder="Enter your full name" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Your Title/Role</label>
+                            <input type="text" name="ownerTitle" id="owner-title" placeholder="e.g. Founder & Creative Director" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-xl font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all">
+                            <i class="fas fa-save mr-2"></i> Save Profile
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Social Media Links -->
+                <div class="bg-syn-dark rounded-3xl p-8 border border-syn-gray">
+                    <h2 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-share-alt text-syn-orange mr-2"></i>
+                        Social Media Links
+                    </h2>
+                    <p class="text-gray-400 mb-6">Add your social media accounts so clients can reach you.</p>
+
+                    <form id="social-media-form" class="space-y-6">
+                        <!-- Facebook -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
+                                <i class="fab fa-facebook text-blue-500"></i> Facebook
+                            </label>
+                            <input type="url" name="facebook" id="social-facebook" placeholder="https://facebook.com/yourpage" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-blue-500 focus:outline-none transition-all">
+                        </div>
+
+                        <!-- Instagram -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
+                                <i class="fab fa-instagram text-pink-500"></i> Instagram
+                            </label>
+                            <input type="url" name="instagram" id="social-instagram" placeholder="https://instagram.com/yourprofile" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-pink-500 focus:outline-none transition-all">
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
+                                <i class="fab fa-whatsapp text-green-500"></i> WhatsApp
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="tel" name="whatsapp" id="social-whatsapp" placeholder="+234 800 123 4567" class="flex-1 px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-green-500 focus:outline-none transition-all">
+                            </div>
+                            <p class="text-gray-500 text-xs mt-1">Include country code (e.g. +234 for Nigeria)</p>
+                        </div>
+
+                        <!-- Contact Email -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
+                                <i class="fas fa-envelope text-syn-orange"></i> Email
+                            </label>
+                            <input type="email" name="email" id="contact-email" placeholder="hello@synparagon.com" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm font-medium text-gray-400 mb-2">
+                                <i class="fas fa-phone text-syn-orange"></i> Phone Number
+                            </label>
+                            <input type="tel" name="phone" id="contact-phone" placeholder="+234 800 123 4567" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-xl font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all">
+                            <i class="fas fa-save mr-2"></i> Save Social Links
+                        </button>
+                    </form>
+
+                    <div id="social-message-area" class="mt-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Tab -->
+        <div id="portfolio-tab" class="tab-content">
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="admin-card bg-syn-dark rounded-2xl p-6 border border-syn-gray hover:border-syn-orange/30 transition-all">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Total Projects</p>
+                        <h3 class="text-3xl font-bold mt-1" id="total-count">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-syn-orange/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-folder text-syn-orange text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card bg-syn-dark rounded-2xl p-6 border border-syn-gray hover:border-syn-orange/30 transition-all">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Web Development</p>
+                        <h3 class="text-3xl font-bold mt-1" id="web-count">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-code text-blue-500 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card bg-syn-dark rounded-2xl p-6 border border-syn-gray hover:border-syn-orange/30 transition-all">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Branding</p>
+                        <h3 class="text-3xl font-bold mt-1" id="branding-count">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-syn-red/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-gem text-syn-red text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card bg-syn-dark rounded-2xl p-6 border border-syn-gray hover:border-syn-orange/30 transition-all">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Graphic Design</p>
+                        <h3 class="text-3xl font-bold mt-1" id="graphic-count">0</h3>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-palette text-purple-500 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Upload Form -->
+            <div class="lg:col-span-1">
+                <div class="bg-syn-dark rounded-3xl p-8 border border-syn-gray sticky top-8">
+                    <h2 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-plus-circle text-syn-orange mr-2"></i>
+                        Add New Work
+                    </h2>
+
+                    <form id="upload-form" class="space-y-6" enctype="multipart/form-data">
+                        <!-- Multiple Images Upload Zone -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">
+                                Project Images <span class="text-syn-orange">(Upload multiple for galleries)</span>
+                            </label>
+                            <div class="upload-zone rounded-2xl p-6 text-center cursor-pointer transition-all" id="upload-zone">
+                                <input type="file" id="file-input" name="images" accept="image/*" multiple class="hidden">
+                                <div id="upload-placeholder">
+                                    <i class="fas fa-images text-4xl text-syn-orange mb-4"></i>
+                                    <p class="text-gray-400 mb-2">Drag & drop images here</p>
+                                    <p class="text-gray-500 text-sm">Select multiple images for brand identity projects</p>
+                                </div>
+                            </div>
+                            <!-- Image Previews -->
+                            <div id="image-previews" class="grid grid-cols-3 gap-2 mt-4 hidden">
+                                <!-- Preview thumbnails will be added here -->
+                            </div>
+                            <p id="file-count" class="text-gray-500 text-sm mt-2 hidden">
+                                <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                                <span>0</span> images selected
+                            </p>
+                        </div>
+
+                        <!-- Title -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Project Title</label>
+                            <input type="text" name="title" required placeholder="Enter project title" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <!-- Client Name -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Client Name (Optional)</label>
+                            <input type="text" name="client" placeholder="Client or brand name" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <!-- Category -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Category</label>
+                            <select name="category" required class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                                <option value="">Select category</option>
+                                <option value="web">Software Development</option>
+                                <option value="product">Digital Product Design</option>
+                                <option value="branding">Branding / Visual Identity</option>
+                                <option value="graphic">Graphic Design</option>
+                            </select>
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Description</label>
+                            <textarea name="description" rows="3" placeholder="Describe the project, deliverables, and impact" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all resize-none"></textarea>
+                        </div>
+
+                        <!-- Project Link -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Project Link (Optional)</label>
+                            <input type="url" name="link" placeholder="https://example.com" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-xl font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all transform hover:scale-[1.02]">
+                            <i class="fas fa-upload mr-2"></i> Upload Project
+                        </button>
+                    </form>
+
+                    <!-- Message Area -->
+                    <div id="message-area" class="mt-4"></div>
+                </div>
+            </div>
+
+            <!-- Portfolio List -->
+            <div class="lg:col-span-2">
+                <div class="bg-syn-dark rounded-3xl p-8 border border-syn-gray">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold">
+                            <i class="fas fa-images text-syn-orange mr-2"></i>
+                            Your Portfolio
+                        </h2>
+
+                        <!-- Filter Buttons -->
+                        <div class="flex gap-2">
+                            <button class="admin-filter-btn active px-3 py-1 text-sm rounded-lg border border-syn-orange text-syn-orange hover:bg-syn-orange hover:text-white transition-all" data-filter="all">All</button>
+                            <button class="admin-filter-btn px-3 py-1 text-sm rounded-lg border border-syn-gray text-gray-400 hover:border-syn-orange hover:text-syn-orange transition-all" data-filter="web">Web</button>
+                            <button class="admin-filter-btn px-3 py-1 text-sm rounded-lg border border-syn-gray text-gray-400 hover:border-syn-orange hover:text-syn-orange transition-all" data-filter="branding">Branding</button>
+                            <button class="admin-filter-btn px-3 py-1 text-sm rounded-lg border border-syn-gray text-gray-400 hover:border-syn-orange hover:text-syn-orange transition-all" data-filter="graphic">Graphic</button>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Grid -->
+                    <div id="admin-portfolio-grid" class="grid md:grid-cols-2 gap-6">
+                        <!-- Items will be loaded dynamically -->
+                        <div class="empty-state col-span-2 text-center py-16">
+                            <i class="fas fa-folder-open text-6xl text-gray-600 mb-4"></i>
+                            <p class="text-gray-500 text-lg">No projects yet</p>
+                            <p class="text-gray-600 text-sm mt-2">Upload your first project to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div> <!-- End Portfolio Tab -->
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-syn-dark rounded-2xl p-8 max-w-md w-full mx-4 border border-syn-gray">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-syn-red/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-trash-alt text-syn-red text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Delete Project?</h3>
+                <p class="text-gray-400 mb-6">Are you sure you want to delete this project? This action cannot be undone.</p>
+                <div class="flex gap-4">
+                    <button id="cancel-delete" class="flex-1 px-6 py-3 bg-syn-gray rounded-xl hover:bg-syn-gray/70 transition-all">
+                        Cancel
+                    </button>
+                    <button id="confirm-delete" class="flex-1 px-6 py-3 bg-syn-red rounded-xl hover:bg-syn-red/80 transition-all">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-syn-dark rounded-2xl p-8 max-w-lg w-full mx-4 border border-syn-gray max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold">Edit Project</h3>
+                <button id="close-edit" class="w-10 h-10 bg-syn-gray rounded-full flex items-center justify-center hover:bg-syn-gray/70 transition-all">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <form id="edit-form" class="space-y-6">
+                <input type="hidden" name="id" id="edit-id">
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Project Title</label>
+                    <input type="text" name="title" id="edit-title" required class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Category</label>
+                    <select name="category" id="edit-category" required class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                        <option value="web">Web Development</option>
+                        <option value="branding">Branding</option>
+                        <option value="graphic">Graphic Design</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Description</label>
+                    <textarea name="description" id="edit-description" rows="3" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Project Link</label>
+                    <input type="url" name="link" id="edit-link" class="w-full px-4 py-3 bg-syn-gray border border-syn-gray rounded-xl focus:border-syn-orange focus:outline-none transition-all">
+                </div>
+
+                <button type="submit" class="w-full px-6 py-4 bg-gradient-to-r from-syn-orange to-syn-red rounded-xl font-semibold hover:shadow-lg hover:shadow-syn-orange/30 transition-all">
+                    <i class="fas fa-save mr-2"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

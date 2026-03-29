@@ -12,6 +12,7 @@ const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const isVercel = process.env.VERCEL === '1';
 
 // Middleware
 app.use(cors());
@@ -22,23 +23,23 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Ensure uploads directory exists
+// Ensure uploads directory exists (skip on Vercel - read-only filesystem)
 const uploadsDir = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadsDir)) {
+if (!isVercel && !fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
 // Data file path
 const dataFile = path.join(__dirname, 'data', 'portfolio.json');
 
-// Ensure data directory exists
+// Ensure data directory exists (skip on Vercel)
 const dataDir = path.join(__dirname, 'data');
-if (!fs.existsSync(dataDir)) {
+if (!isVercel && !fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
 }
 
-// Initialize data file if it doesn't exist
-if (!fs.existsSync(dataFile)) {
+// Initialize data file if it doesn't exist (skip on Vercel)
+if (!isVercel && !fs.existsSync(dataFile)) {
     fs.writeFileSync(dataFile, JSON.stringify([], null, 2));
 }
 
@@ -402,8 +403,8 @@ app.get('/api/messages', function(req, res) {
 // Settings file path
 const settingsFile = path.join(__dirname, 'data', 'settings.json');
 
-// Initialize settings file if it doesn't exist
-if (!fs.existsSync(settingsFile)) {
+// Initialize settings file if it doesn't exist (skip on Vercel)
+if (!isVercel && !fs.existsSync(settingsFile)) {
     fs.writeFileSync(settingsFile, JSON.stringify({
         ownerName: 'Your Name Here',
         ownerTitle: 'Founder & Creative Director',
@@ -518,19 +519,21 @@ app.use(function(err, req, res, next) {
     res.status(500).json({ error: 'Internal server error' });
 });
 
-// Start server
-app.listen(PORT, function() {
-    console.log('');
-    console.log('========================================');
-    console.log('   SynParagon Portfolio Server');
-    console.log('========================================');
-    console.log('');
-    console.log('  Server running at: http://localhost:' + PORT);
-    console.log('  Admin panel: http://localhost:' + PORT + '/admin.html');
-    console.log('');
-    console.log('  Press Ctrl+C to stop the server');
-    console.log('');
-    console.log('========================================');
-});
+// Start server (only when running locally, not on Vercel)
+if (!isVercel) {
+    app.listen(PORT, function() {
+        console.log('');
+        console.log('========================================');
+        console.log('   SynParagon Portfolio Server');
+        console.log('========================================');
+        console.log('');
+        console.log('  Server running at: http://localhost:' + PORT);
+        console.log('  Admin panel: http://localhost:' + PORT + '/admin.html');
+        console.log('');
+        console.log('  Press Ctrl+C to stop the server');
+        console.log('');
+        console.log('========================================');
+    });
+}
 
 module.exports = app;

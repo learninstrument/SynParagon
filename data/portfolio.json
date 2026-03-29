@@ -1,0 +1,40 @@
+[
+  {
+    "id": "mnca11878kmc8ja47kt",
+    "title": "Jenissi Fashion Design",
+    "client": "",
+    "category": "graphic",
+    "description": "Jenissi Fashion Flyer\r\n\r\nProject: A high-contrast promotional flyer for a female tailoring brand.\r\n\r\nDeliverables: A stylized digital graphic featuring photo manipulation, custom typography, and a prominent CTA.\r\n\r\nImpact: Captures social media attention and drives direct customer inquiries.",
+    "link": "#",
+    "image": "/uploads/project-1774820041380-708554618.jpg",
+    "images": [
+      "/uploads/project-1774820041380-708554618.jpg",
+      "/uploads/project-1774820041406-121260975.jpg"
+    ],
+    "imageCount": 2,
+    "createdAt": "2026-03-29T21:34:02.359Z"
+  },
+  {
+    "id": "mnc9o4r1dw7mo9gdq7",
+    "title": "ErrandKart Project",
+    "client": "",
+    "category": "branding",
+    "description": "Errandkart Branding\n\nProject: A modern, trustworthy identity for the Errandkart delivery web app.\n\nDeliverables: Logo suite, color/typography systems, UI elements, and a style guide.\n\nImpact: Establishes instant client credibility, outshines local competitors, and accelerates user adoption.",
+    "link": "#",
+    "image": "/uploads/project-1774819437995-32925188.png",
+    "images": [
+      "/uploads/project-1774819437995-32925188.png",
+      "/uploads/project-1774819438920-783907058.png",
+      "/uploads/project-1774819438966-386050538.png",
+      "/uploads/project-1774819438994-641043789.png",
+      "/uploads/project-1774819439076-908283255.png",
+      "/uploads/project-1774819439140-887663208.png",
+      "/uploads/project-1774819439192-328208014.png",
+      "/uploads/project-1774819439752-227079100.png",
+      "/uploads/project-1774819439793-152764116.png"
+    ],
+    "imageCount": 9,
+    "createdAt": "2026-03-29T21:24:00.397Z",
+    "updatedAt": "2026-03-29T21:26:08.195Z"
+  }
+]

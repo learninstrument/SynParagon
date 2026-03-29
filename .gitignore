@@ -5,8 +5,7 @@ node_modules/
 uploads/*
 !uploads/.gitkeep
 
-# Data files
-data/portfolio.json
+# Data files (sensitive only - deploy portfolio.json and settings.json)
 data/email-settings.json
 data/messages.json
 

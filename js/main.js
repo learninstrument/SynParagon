@@ -27,25 +27,43 @@ document.addEventListener('DOMContentLoaded', function() {
    Load Site Settings (Profile & Social Media)
 ======================================== */
 function loadSiteSettings() {
+    console.log('Loading site settings...');
     // Try to load from server first
     fetch('/api/settings')
         .then(function(response) {
+            console.log('Settings response:', response.status);
             if (response.ok) {
                 return response.json();
             }
             throw new Error('Server not available');
         })
         .then(function(settings) {
+            console.log('Settings loaded:', settings);
             applySiteSettings(settings);
         })
-        .catch(function() {
-            // Load from localStorage as fallback
-            const settings = JSON.parse(localStorage.getItem('synparagon_settings') || '{}');
-            applySiteSettings(settings);
+        .catch(function(error) {
+            console.log('Settings API error, trying fallback:', error);
+            // Fallback: try loading settings.json directly (for static hosting)
+            fetch('/data/settings.json')
+                .then(function(response) {
+                    if (response.ok) return response.json();
+                    throw new Error('No settings file');
+                })
+                .then(function(settings) {
+                    console.log('Settings loaded from static file:', settings);
+                    applySiteSettings(settings);
+                })
+                .catch(function() {
+                    console.log('Using localStorage fallback');
+                    // Final fallback: localStorage
+                    const settings = JSON.parse(localStorage.getItem('synparagon_settings') || '{}');
+                    applySiteSettings(settings);
+                });
         });
 }
 
 function applySiteSettings(settings) {
+    console.log('Applying settings:', settings);
     if (!settings) return;
 
     // Apply profile photo
@@ -70,26 +88,33 @@ function applySiteSettings(settings) {
 
     // Apply social media links
     if (settings.social) {
+        console.log('Applying social links:', settings.social);
+
         // Facebook links (including mobile menu)
         const facebookLinks = document.querySelectorAll('#hero-facebook, #contact-facebook, #mobile-facebook');
+        console.log('Facebook links found:', facebookLinks.length);
         facebookLinks.forEach(function(link) {
             if (settings.social.facebook) {
                 link.href = settings.social.facebook;
                 link.target = '_blank';
+                console.log('Set facebook link to:', settings.social.facebook);
             }
         });
 
         // Instagram links (including mobile menu)
         const instagramLinks = document.querySelectorAll('#hero-instagram, #contact-instagram, #mobile-instagram');
+        console.log('Instagram links found:', instagramLinks.length);
         instagramLinks.forEach(function(link) {
             if (settings.social.instagram) {
                 link.href = settings.social.instagram;
                 link.target = '_blank';
+                console.log('Set instagram link to:', settings.social.instagram);
             }
         });
 
         // WhatsApp links (including mobile menu)
         const whatsappLinks = document.querySelectorAll('#hero-whatsapp, #contact-whatsapp, #mobile-whatsapp');
+        console.log('WhatsApp links found:', whatsappLinks.length);
         whatsappLinks.forEach(function(link) {
             if (settings.social.whatsapp) {
                 // Format WhatsApp link
@@ -99,6 +124,7 @@ function applySiteSettings(settings) {
                 }
                 link.href = 'https://wa.me/' + whatsappNumber;
                 link.target = '_blank';
+                console.log('Set whatsapp link to:', link.href);
             }
         });
 

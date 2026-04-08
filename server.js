@@ -22,6 +22,7 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static files
 app.use(express.static(__dirname));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/public', express.static(path.join(__dirname, 'public')));
 
 // Ensure uploads directory exists (skip on Vercel - read-only filesystem)
 const uploadsDir = path.join(__dirname, 'uploads');

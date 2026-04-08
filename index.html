@@ -33,8 +33,9 @@
 <body class="bg-syn-black text-white font-poppins overflow-x-hidden">
     <!-- Preloader -->
     <div id="preloader" class="fixed inset-0 bg-syn-black z-[9999] flex items-center justify-center">
-        <div class="loader">
-            <span class="text-4xl font-bold bg-gradient-to-r from-syn-orange to-syn-red bg-clip-text text-transparent animate-pulse">SynParagon</span>
+        <div class="loader flex flex-col items-center">
+            <img src="/public/images/logo.png" alt="SynParagon Logo" class="w-32 h-32 object-contain animate-pulse">
+            <span class="text-xl font-medium text-gray-400 mt-4">Loading...</span>
         </div>
     </div>
 
@@ -46,9 +47,8 @@
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
-                <a href="#" class="logo text-2xl font-bold">
-                    
-                    <span class="text-white">Syn</span><span class="text-syn-orange">Paragon</span>
+                <a href="#" class="logo flex items-center">
+                    <img src="/public/images/logo.png" alt="SynParagon Logo" class="h-10 w-auto">
                 </a>
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#home" class="nav-link text-gray-300 hover:text-syn-orange transition-all duration-300">Home</a>
@@ -80,13 +80,13 @@
             <a href="#contact" class="mobile-link" style="color: white; font-size: 24px; text-decoration: none; padding: 15px 30px; width: 80%; text-align: center;">Contact</a>
 
             <div style="display: flex; gap: 15px; margin-top: 30px;">
-                <a href="#" id="mobile-facebook" target="_blank" style="width: 50px; height: 50px; background: #ff6b35; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                <a href="https://facebook.com/brightigiegba" id="mobile-facebook" target="_blank" rel="noopener noreferrer" style="width: 50px; height: 50px; background: #ff6b35; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
                     <i class="fab fa-facebook-f"></i>
                 </a>
-                <a href="#" id="mobile-instagram" target="_blank" style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff6b35, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                <a href="https://instagram.com/synparagon" id="mobile-instagram" target="_blank" rel="noopener noreferrer" style="width: 50px; height: 50px; background: linear-gradient(135deg, #ff6b35, #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
                     <i class="fab fa-instagram"></i>
                 </a>
-                <a href="#" id="mobile-whatsapp" target="_blank" style="width: 50px; height: 50px; background: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                <a href="https://wa.me/2347015521828" id="mobile-whatsapp" target="_blank" rel="noopener noreferrer" style="width: 50px; height: 50px; background: #dc2626; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
                     <i class="fab fa-whatsapp"></i>
                 </a>
             </div>
@@ -177,24 +177,24 @@
                     <div class="relative bg-syn-gray rounded-3xl p-8 border border-syn-gray/50 floating">
                         <div class="grid grid-cols-2 gap-4">
                             <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-orange/20 hover:border-syn-orange/50 transition-all duration-300">
-                                <i class="fas fa-code text-3xl text-syn-orange mb-3"></i>
-                                <h3 class="text-2xl font-bold count" data-target="150">0</h3>
-                                <p class="text-gray-400 text-sm">Projects Done</p>
+                                <i class="fas fa-laptop-code text-3xl text-syn-orange mb-3"></i>
+                                <h3 class="text-lg font-bold">Web Development</h3>
+                                <p class="text-gray-400 text-sm">Modern & Responsive</p>
                             </div>
                             <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-red/20 hover:border-syn-red/50 transition-all duration-300">
-                                <i class="fas fa-users text-3xl text-syn-red mb-3"></i>
-                                <h3 class="text-2xl font-bold count" data-target="80">0</h3>
-                                <p class="text-gray-400 text-sm">Happy Clients</p>
+                                <i class="fas fa-paint-brush text-3xl text-syn-red mb-3"></i>
+                                <h3 class="text-lg font-bold">Branding</h3>
+                                <p class="text-gray-400 text-sm">Unique Identity</p>
                             </div>
                             <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-orange/20 hover:border-syn-orange/50 transition-all duration-300">
-                                <i class="fas fa-trophy text-3xl text-syn-orange mb-3"></i>
-                                <h3 class="text-2xl font-bold count" data-target="25">0</h3>
-                                <p class="text-gray-400 text-sm">Awards Won</p>
+                                <i class="fas fa-pencil-ruler text-3xl text-syn-orange mb-3"></i>
+                                <h3 class="text-lg font-bold">UI/UX Design</h3>
+                                <p class="text-gray-400 text-sm">User-Centered</p>
                             </div>
                             <div class="stat-card bg-syn-dark p-6 rounded-2xl border border-syn-red/20 hover:border-syn-red/50 transition-all duration-300">
-                                <i class="fas fa-clock text-3xl text-syn-red mb-3"></i>
-                                <h3 class="text-2xl font-bold count" data-target="5">0</h3>
-                                <p class="text-gray-400 text-sm">Years Experience</p>
+                                <i class="fas fa-palette text-3xl text-syn-red mb-3"></i>
+                                <h3 class="text-lg font-bold">Graphic Design</h3>
+                                <p class="text-gray-400 text-sm">Creative Visuals</p>
                             </div>
                         </div>
                     </div>
@@ -236,13 +236,13 @@
                         </div>
                         <!-- Social Media Links Badge -->
                         <div class="absolute -bottom-4 -right-4 flex gap-2">
-                            <a href="#" id="hero-facebook" target="_blank" class="w-12 h-12 bg-syn-orange rounded-xl flex items-center justify-center shadow-xl hover:bg-blue-600 transition-all duration-300 hover:scale-110">
+                            <a href="https://facebook.com/brightigiegba" id="hero-facebook" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-syn-orange rounded-xl flex items-center justify-center shadow-xl hover:bg-blue-600 transition-all duration-300 hover:scale-110">
                                 <i class="fab fa-facebook-f text-xl text-white"></i>
                             </a>
-                            <a href="#" id="hero-instagram" target="_blank" class="w-12 h-12 bg-gradient-to-br from-syn-orange to-syn-red rounded-xl flex items-center justify-center shadow-xl hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110">
+                            <a href="https://instagram.com/synparagon" id="hero-instagram" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-syn-orange to-syn-red rounded-xl flex items-center justify-center shadow-xl hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110">
                                 <i class="fab fa-instagram text-xl text-white"></i>
                             </a>
-                            <a href="#" id="hero-whatsapp" target="_blank" class="w-12 h-12 bg-syn-red rounded-xl flex items-center justify-center shadow-xl hover:bg-green-500 transition-all duration-300 hover:scale-110">
+                            <a href="https://wa.me/2347015521828" id="hero-whatsapp" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-syn-red rounded-xl flex items-center justify-center shadow-xl hover:bg-green-500 transition-all duration-300 hover:scale-110">
                                 <i class="fab fa-whatsapp text-xl text-white"></i>
                             </a>
                         </div>
@@ -266,36 +266,6 @@
                     <p class="text-gray-400 mb-8 leading-relaxed">
                         Our mission is to bridge the gap between robust technical functionality and captivating user experiences, ensuring our clients not only perform optimally but also stand out distinctively in their respective markets.
                     </p>
-
-                    <div class="space-y-4 mb-8">
-                        <div class="skill-bar">
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium">Software Development</span>
-                                <span class="text-syn-orange">95%</span>
-                            </div>
-                            <div class="h-2 bg-syn-gray rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-syn-orange to-syn-red rounded-full skill-progress" data-width="95%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium">Digital Product Design</span>
-                                <span class="text-syn-orange">92%</span>
-                            </div>
-                            <div class="h-2 bg-syn-gray rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-syn-orange to-syn-red rounded-full skill-progress" data-width="92%"></div>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="flex justify-between mb-2">
-                                <span class="font-medium">Branding & Graphic Design</span>
-                                <span class="text-syn-orange">90%</span>
-                            </div>
-                            <div class="h-2 bg-syn-gray rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-syn-orange to-syn-red rounded-full skill-progress" data-width="90%"></div>
-                            </div>
-                        </div>
-                    </div>
 
                     <a href="#contact" class="inline-flex items-center gap-2 text-syn-orange font-semibold hover:gap-4 transition-all duration-300">
                         Let's Work Together <i class="fas fa-arrow-right"></i>
@@ -702,13 +672,13 @@
                     <div class="mt-10">
                         <h4 class="font-semibold text-lg mb-4">Connect With Me</h4>
                         <div class="flex gap-4">
-                            <a href="#" id="contact-facebook" target="_blank" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110" title="Facebook">
+                            <a href="https://facebook.com/brightigiegba" id="contact-facebook" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 hover:scale-110" title="Facebook">
                                 <i class="fab fa-facebook-f text-xl"></i>
                             </a>
-                            <a href="#" id="contact-instagram" target="_blank" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110" title="Instagram">
+                            <a href="https://instagram.com/synparagon" id="contact-instagram" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300 hover:scale-110" title="Instagram">
                                 <i class="fab fa-instagram text-xl"></i>
                             </a>
-                            <a href="#" id="contact-whatsapp" target="_blank" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-green-500 transition-all duration-300 hover:scale-110" title="WhatsApp">
+                            <a href="https://wa.me/2347015521828" id="contact-whatsapp" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-syn-gray rounded-full flex items-center justify-center hover:bg-green-500 transition-all duration-300 hover:scale-110" title="WhatsApp">
                                 <i class="fab fa-whatsapp text-xl"></i>
                             </a>
                         </div>
@@ -750,8 +720,8 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <a href="#" class="text-2xl font-bold">
-                        <span class="text-white">Syn</span><span class="text-syn-orange">Paragon</span>
+                    <a href="#" class="inline-block">
+                        <img src="/public/images/logo.png" alt="SynParagon Logo" class="h-12 w-auto">
                     </a>
                     <p class="text-syn-orange text-sm font-medium mt-2">Where Code Meets Creativity</p>
                     <p class="text-gray-400 mt-4">Empowering businesses by harmonizing cutting-edge software development with compelling creative design.</p>
